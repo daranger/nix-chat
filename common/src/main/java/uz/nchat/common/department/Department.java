@@ -7,27 +7,18 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-/**
- * One department of the Nchat company. Each subclass defines its name, mission and positions;
- * this class handles staffing: who works in which position.
- */
 public abstract class Department {
 
     private final Map<User, Position> staff = new LinkedHashMap<>();
 
-    /** Short name, e.g. "Wallet". */
     public abstract String getName();
 
-    /** One sentence: what the department is responsible for. */
     public abstract String getMission();
 
-    /** The positions this department has (four per department). */
     public abstract List<Position> getPositions();
 
-    /** Package in the code base where the department's features live. */
     public abstract String getCodePackage();
 
-    /** Puts a user into one of this department's positions. */
     public void assign(User user, String positionTitle) {
         Position position = findPosition(positionTitle);
         if (position == null) {
@@ -53,7 +44,6 @@ public abstract class Department {
         return Collections.unmodifiableMap(staff);
     }
 
-    /** Multi-line description, used in reports and the "About" screen. */
     public String describe() {
         StringBuilder text = new StringBuilder(getName() + " Department — " + getMission());
         int number = 1;

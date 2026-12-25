@@ -2,9 +2,6 @@ package uz.nchat.common.model.chat;
 
 import uz.nchat.common.model.User;
 
-/**
- * A one-to-one conversation between exactly two users.
- */
 public class PrivateChat extends Chat {
 
     private boolean blocked;
@@ -18,7 +15,6 @@ public class PrivateChat extends Chat {
         addParticipant(second);
     }
 
-    /** The same pair of users always gets the same chat id, whatever the order. */
     public static String idFor(User a, User b) {
         String x = a.getUsername();
         String y = b.getUsername();
@@ -33,7 +29,6 @@ public class PrivateChat extends Chat {
         return blocked;
     }
 
-    /** The other participant, as seen by the viewer. */
     public User getPartner(User viewer) {
         for (User participant : getParticipants()) {
             if (!participant.equals(viewer)) {

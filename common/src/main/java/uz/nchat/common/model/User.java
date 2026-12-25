@@ -2,9 +2,6 @@ package uz.nchat.common.model;
 
 import java.util.Objects;
 
-/**
- * A Nchat user. Two users are equal when their usernames are equal.
- */
 public class User {
 
     private static final int MIN_USERNAME_LENGTH = 3;
@@ -25,9 +22,6 @@ public class User {
         this(username, null);
     }
 
-    /**
-     * A username is 3-32 characters long and contains only letters, digits, '_' and '-'.
-     */
     public static boolean isValidUsername(String username) {
         if (username == null) {
             return false;

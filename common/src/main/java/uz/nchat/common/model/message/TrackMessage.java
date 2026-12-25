@@ -6,9 +6,6 @@ import uz.nchat.common.music.Track;
 import java.time.Instant;
 import java.util.Objects;
 
-/**
- * A music track shared in a chat (Music department).
- */
 public class TrackMessage extends Message {
 
     private final Track track;

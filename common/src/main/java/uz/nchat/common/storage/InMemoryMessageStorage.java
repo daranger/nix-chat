@@ -5,9 +5,6 @@ import uz.nchat.common.model.message.Message;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Keeps messages in memory only; everything is lost on restart.
- */
 public class InMemoryMessageStorage implements MessageStorage {
 
     private final List<Message> messages = new ArrayList<>();

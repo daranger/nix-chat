@@ -6,32 +6,16 @@ import java.nio.charset.StandardCharsets;
 import java.security.GeneralSecurityException;
 import java.util.HexFormat;
 
-/**
- * Turns a phone number into a "phone key" without ever storing the number.
- * <p>
- * Step 1 (here, shared by client and server): normalize to E.164 and run PBKDF2 with many iterations.
- * A plain SHA-256 of a phone number is useless as protection: there are only about a billion numbers per country,
- * and a GPU hashes them all in seconds. PBKDF2 makes every guess expensive.
- * <p>
- * Step 2 (server only): HMAC the phone key with a secret pepper kept outside the database,
- * so a leaked database alone cannot be brute-forced at all.
- */
 public final class PhoneHasher {
 
-    /** Fixed application salt: everyone's key must be comparable, so the salt cannot be per-user. */
     private static final byte[] SALT = "nixchat-phone-v1".getBytes(StandardCharsets.UTF_8);
     private static final int ITERATIONS = 200_000;
     private static final int KEY_BITS = 256;
-    private static final String DEFAULT_COUNTRY_CODE = "998"; // Uzbekistan
+    private static final String DEFAULT_COUNTRY_CODE = "998";
 
     private PhoneHasher() {
     }
 
-    /**
-     * Normalizes a phone number to E.164, e.g. {@code "90 123-45-67"} → {@code "+998901234567"}.
-     *
-     * @throws IllegalArgumentException if it does not look like a phone number
-     */
     public static String normalize(String input) {
         if (input == null) {
             throw new IllegalArgumentException("Phone number is required");
@@ -61,7 +45,6 @@ public final class PhoneHasher {
         return "+" + number;
     }
 
-    /** PBKDF2-HMAC-SHA256 of the normalized number, as 64 hex characters. Takes about a tenth of a second. */
     public static String phoneKey(String phoneNumber) {
         String e164 = normalize(phoneNumber);
         try {
@@ -74,12 +57,10 @@ public final class PhoneHasher {
         }
     }
 
-    /** True for a well-formed phone key (64 lowercase hex characters). */
     public static boolean isPhoneKey(String value) {
         return value != null && value.matches("[0-9a-f]{64}");
     }
 
-    /** "+998901234567" → "+998 •• ••• 45 67", for showing which number is linked without revealing it. */
     public static String mask(String phoneNumber) {
         String e164 = normalize(phoneNumber);
         return e164.substring(0, 4) + " •• ••• " + e164.substring(e164.length() - 4, e164.length() - 2)

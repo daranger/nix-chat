@@ -10,10 +10,6 @@ import java.security.SecureRandom;
 import java.util.Arrays;
 import java.util.Base64;
 
-/**
- * AES-256 in GCM mode: encrypts and authenticates the data, so any tampering is detected on decryption.
- * Output layout: [12-byte random IV][ciphertext + 16-byte tag].
- */
 public class AesGcmEncryptor implements Encryptor {
 
     private static final String TRANSFORMATION = "AES/GCM/NoPadding";
@@ -29,7 +25,6 @@ public class AesGcmEncryptor implements Encryptor {
         this.key = key;
     }
 
-    /** Creates an encryptor from a Base64-encoded 256-bit key. */
     public static AesGcmEncryptor fromBase64Key(String base64Key) {
         byte[] keyBytes = Base64.getDecoder().decode(base64Key);
         if (keyBytes.length != KEY_BITS / 8) {
@@ -38,7 +33,6 @@ public class AesGcmEncryptor implements Encryptor {
         return new AesGcmEncryptor(new SecretKeySpec(keyBytes, "AES"));
     }
 
-    /** Generates a new random 256-bit key, encoded as Base64. */
     public static String generateBase64Key() throws GeneralSecurityException {
         KeyGenerator generator = KeyGenerator.getInstance("AES");
         generator.init(KEY_BITS, RANDOM);

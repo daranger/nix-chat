@@ -7,9 +7,6 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
 
-/**
- * A mini-app or bot published in NStore. Each user can rate it once (1–5 stars); a new rating replaces the old one.
- */
 public class MiniApp {
 
     private final String id;

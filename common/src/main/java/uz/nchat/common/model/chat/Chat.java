@@ -7,10 +7,6 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 
-/**
- * Base class for a conversation. Subclasses define who may write ({@link #canWrite(User)})
- * and how the chat is titled for a given viewer ({@link #getTitle(User)}).
- */
 public abstract class Chat {
 
     private final String id;
@@ -20,13 +16,10 @@ public abstract class Chat {
         this.id = Objects.requireNonNull(id, "id");
     }
 
-    /** Can this user post messages in the chat? */
     public abstract boolean canWrite(User user);
 
-    /** Title shown to the given viewer in the chat list. */
     public abstract String getTitle(User viewer);
 
-    /** Maximum number of participants for this kind of chat. */
     public abstract int getMaxParticipants();
 
     public boolean addParticipant(User user) {

@@ -7,9 +7,6 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Random;
 
-/**
- * An ordered list of tracks. The owner and the collaborators they invite can edit it.
- */
 public class Playlist {
 
     public static final int MAX_TRACKS = 500;
@@ -50,7 +47,6 @@ public class Playlist {
         return tracks.remove(track);
     }
 
-    /** Returns a new, shuffled play order; the playlist itself keeps its order. */
     public List<Track> shuffled(long seed) {
         List<Track> copy = new ArrayList<>(tracks);
         Collections.shuffle(copy, new Random(seed));

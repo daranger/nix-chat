@@ -8,10 +8,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-/**
- * NCoin wallets: a virtual in-app currency with no real-money value.
- * Every new wallet starts with a welcome bonus; users send coins to each other.
- */
 public class WalletService {
 
     public static final long WELCOME_BONUS = 100;
@@ -22,7 +18,6 @@ public class WalletService {
     private final List<Transaction> transactions = new ArrayList<>();
     private long nextId = 1;
 
-    /** Creates a wallet with the welcome bonus. Does nothing if the user already has one. */
     public synchronized void openWallet(User user) {
         if (balances.containsKey(user)) {
             return;
@@ -39,12 +34,6 @@ public class WalletService {
         return balance;
     }
 
-    /**
-     * Sends coins from one user to another.
-     *
-     * @throws InsufficientFundsException if the sender's balance is too low
-     * @throws IllegalArgumentException   for an invalid amount, a transfer to oneself or a missing wallet
-     */
     public synchronized Transaction transfer(User from, User to, long amount, String note)
             throws InsufficientFundsException {
         if (from.equals(to)) {
@@ -72,7 +61,6 @@ public class WalletService {
         return transaction;
     }
 
-    /** All transactions that involve the user, newest first. */
     public synchronized List<Transaction> history(User user) {
         List<Transaction> result = new ArrayList<>();
         for (int i = transactions.size() - 1; i >= 0; i--) {
@@ -84,7 +72,6 @@ public class WalletService {
         return result;
     }
 
-    /** Total coins in circulation; transfers never change it, only bonuses do. */
     public synchronized long totalSupply() {
         long total = 0;
         for (long balance : balances.values()) {

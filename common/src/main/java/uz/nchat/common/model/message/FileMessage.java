@@ -5,12 +5,8 @@ import uz.nchat.common.model.User;
 import java.time.Instant;
 import java.util.Locale;
 
-/**
- * A message carrying a file (photo, document, voice note…).
- */
 public class FileMessage extends Message {
 
-    /** Max file size: 50 MB. */
     public static final long MAX_SIZE_BYTES = 50L * 1024 * 1024;
 
     private static final String[] SIZE_UNITS = {"B", "KB", "MB", "GB"};
@@ -35,7 +31,6 @@ public class FileMessage extends Message {
         this(null, chatId, sender, null, fileName, sizeBytes);
     }
 
-    /** Converts bytes to a readable size, e.g. 1536 -> "1.5 KB". */
     public static String humanSize(long bytes) {
         double size = bytes;
         int unit = 0;

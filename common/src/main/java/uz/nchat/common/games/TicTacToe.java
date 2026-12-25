@@ -2,9 +2,6 @@ package uz.nchat.common.games;
 
 import uz.nchat.common.model.User;
 
-/**
- * Classic 3×3 tic-tac-toe. The first player is X, the second is O.
- */
 public class TicTacToe extends TurnBasedGame {
 
     public static final int SIZE = 3;
@@ -24,7 +21,6 @@ public class TicTacToe extends TurnBasedGame {
         }
     }
 
-    /** Places the current player's mark. Rows and columns are numbered 0–2. */
     public void move(User player, int row, int col) {
         checkTurn(player);
         if (row < 0 || row >= SIZE || col < 0 || col >= SIZE) {

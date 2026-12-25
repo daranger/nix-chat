@@ -2,9 +2,6 @@ package uz.nchat.common.department;
 
 import java.util.List;
 
-/**
- * The company behind Nchat and its six departments.
- */
 public final class NchatCompany {
 
     private static final List<Department> DEPARTMENTS = List.of(
@@ -22,7 +19,6 @@ public final class NchatCompany {
         return DEPARTMENTS;
     }
 
-    /** Finds a department by name, ignoring case; null if there is none. */
     public static Department find(String name) {
         for (Department department : DEPARTMENTS) {
             if (department.getName().equalsIgnoreCase(name)) {

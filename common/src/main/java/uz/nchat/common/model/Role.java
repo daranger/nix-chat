@@ -1,8 +1,5 @@
 package uz.nchat.common.model;
 
-/**
- * Role of a participant inside a group chat.
- */
 public enum Role {
     OWNER(3),
     ADMIN(2),
@@ -14,7 +11,6 @@ public enum Role {
         this.level = level;
     }
 
-    /** Owners and admins can manage members; an owner outranks an admin. */
     public boolean canManage(Role other) {
         return this != MEMBER && this.level > other.level;
     }

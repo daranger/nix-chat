@@ -1,8 +1,5 @@
 package uz.nchat.common.music;
 
-/**
- * A music track that can be shared in a chat or added to a playlist.
- */
 public record Track(String artist, String title, int durationSeconds) {
 
     public static final int MAX_DURATION_SECONDS = 60 * 60;
@@ -16,7 +13,6 @@ public record Track(String artist, String title, int durationSeconds) {
         }
     }
 
-    /** 225 seconds -> "3:45". */
     public static String formatDuration(int seconds) {
         int hours = seconds / 3600;
         int minutes = (seconds % 3600) / 60;

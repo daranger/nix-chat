@@ -11,9 +11,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-/**
- * NStore: the catalog of mini-apps users install into Nchat, like an app store inside the messenger.
- */
 public class NStore {
 
     private final Map<String, MiniApp> catalog = new LinkedHashMap<>();
@@ -57,7 +54,6 @@ public class NStore {
         return result;
     }
 
-    /** Returns true if the app was newly installed, false if the user already had it. */
     public boolean install(User user, String appId) {
         get(appId);
         return installed.computeIfAbsent(user, u -> new HashSet<>()).add(appId);
@@ -73,7 +69,6 @@ public class NStore {
         return apps != null && apps.contains(appId);
     }
 
-    /** Only users who installed an app may rate it. */
     public void rate(User user, String appId, int stars) {
         if (!isInstalled(user, appId)) {
             throw new IllegalStateException("Install the app before rating it");
@@ -81,7 +76,6 @@ public class NStore {
         get(appId).rate(user, stars);
     }
 
-    /** The best-rated apps first; apps without ratings are left out. */
     public List<MiniApp> topRated(int limit) {
         List<MiniApp> rated = new ArrayList<>();
         for (MiniApp app : catalog.values()) {

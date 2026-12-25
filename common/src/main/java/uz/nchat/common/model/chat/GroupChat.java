@@ -6,9 +6,6 @@ import uz.nchat.common.model.User;
 import java.util.HashMap;
 import java.util.Map;
 
-/**
- * A group conversation with a name, an owner and roles for every member.
- */
 public class GroupChat extends Chat {
 
     public static final int MAX_MEMBERS = 200;
@@ -64,7 +61,6 @@ public class GroupChat extends Chat {
         this.name = newName.strip();
     }
 
-    /** In read-only mode (like a channel) only the owner and admins can post. */
     public void setReadOnly(boolean readOnly) {
         this.readOnly = readOnly;
     }

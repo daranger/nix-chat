@@ -5,9 +5,6 @@ import uz.nchat.common.model.User;
 
 import java.time.Instant;
 
-/**
- * A plain text message.
- */
 public class TextMessage extends Message {
 
     private static final int PREVIEW_LENGTH = 40;

@@ -8,11 +8,6 @@ import java.time.format.DateTimeFormatter;
 import java.util.Objects;
 import java.util.UUID;
 
-/**
- * Base class for everything that can appear in a chat feed.
- * Subclasses decide how the message is previewed in the chat list ({@link #preview()})
- * and what type tag it is stored with ({@link #getType()}).
- */
 public abstract class Message {
 
     private static final DateTimeFormatter TIME_FORMAT =
@@ -30,13 +25,10 @@ public abstract class Message {
         this.sentAt = (sentAt == null) ? Instant.now() : sentAt;
     }
 
-    /** Short text shown in the chat list, e.g. "Hello!" or "📎 report.pdf". */
     public abstract String preview();
 
-    /** Type tag used when the message is saved to a file. */
     public abstract String getType();
 
-    /** Full line for the chat feed: "[12:30] alice: Hello". */
     public String format() {
         String author = (sender == null) ? "Nchat" : sender.getUsername();
         return "[" + formattedTime() + "] " + author + ": " + preview();

@@ -1,8 +1,5 @@
 package uz.nchat.common.crypto;
 
-/**
- * Leaves data unchanged. Used when encryption is switched off in the settings (debugging, demos).
- */
 public class NoOpEncryptor implements Encryptor {
 
     @Override

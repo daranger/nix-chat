@@ -2,9 +2,6 @@ package uz.nchat.common.games;
 
 import uz.nchat.common.model.User;
 
-/**
- * A game where players move one after another. Keeps the players and whose turn it is.
- */
 public abstract class TurnBasedGame implements Game {
 
     private final User[] players;
