@@ -7,11 +7,6 @@ import uz.nchat.server.phone.PhoneExceptions.DeliveryFailedException;
 
 import java.util.Map;
 
-/**
- * Sends verification codes as Telegram messages through the Telegram Gateway API
- * (https://core.telegram.org/gateway). Costs $0.01 per delivered code; codes sent to your own number are free.
- * The recipient needs a Telegram account on that number.
- */
 public class TelegramGatewaySender implements VerificationSender {
 
     private static final String BASE_URL = "https://gatewayapi.telegram.org";

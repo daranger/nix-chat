@@ -14,11 +14,6 @@ import java.io.IOException;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
-/**
- * The shared room. Only logged-in users get here (see {@link JwtHandshakeInterceptor});
- * the server puts the verified username in front of every message, so nobody can impersonate anyone.
- * Wire format to clients: {@code "username: text"}; service notices have no prefix.
- */
 @Component
 public class ChatWebSocketHandler extends TextWebSocketHandler {
 
@@ -30,7 +25,6 @@ public class ChatWebSocketHandler extends TextWebSocketHandler {
 
     @Override
     public void afterConnectionEstablished(WebSocketSession session) {
-        // The decorator makes concurrent sends to one session thread-safe
         sessions.put(session.getId(),
                 new ConcurrentWebSocketSessionDecorator(session, SEND_TIME_LIMIT_MS, BUFFER_SIZE_LIMIT));
         log.info("{} connected (online: {})", username(session), sessions.size());

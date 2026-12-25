@@ -5,7 +5,6 @@ public final class PhoneExceptions {
     private PhoneExceptions() {
     }
 
-    /** 409: the number is already linked to another account. */
     public static class PhoneTakenException extends RuntimeException {
         private static final long serialVersionUID = 1L;
 
@@ -14,7 +13,6 @@ public final class PhoneExceptions {
         }
     }
 
-    /** 429: too many codes or lookups in a short time. */
     public static class TooManyRequestsException extends RuntimeException {
         private static final long serialVersionUID = 1L;
 
@@ -23,7 +21,6 @@ public final class PhoneExceptions {
         }
     }
 
-    /** 503: the code could not be delivered (Telegram Gateway unreachable or refused). */
     public static class DeliveryFailedException extends RuntimeException {
         private static final long serialVersionUID = 1L;
 

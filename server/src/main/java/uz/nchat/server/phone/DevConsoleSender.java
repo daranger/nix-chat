@@ -11,10 +11,6 @@ import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
-/**
- * Development mode: instead of sending the code, prints it to the server console.
- * Used when no Telegram Gateway token is configured, so the team can test for free.
- */
 public class DevConsoleSender implements VerificationSender {
 
     private static final Logger log = LoggerFactory.getLogger(DevConsoleSender.class);
@@ -47,7 +43,6 @@ public class DevConsoleSender implements VerificationSender {
         return ok;
     }
 
-    /** For tests only. */
     String lastCode() {
         return lastCode;
     }

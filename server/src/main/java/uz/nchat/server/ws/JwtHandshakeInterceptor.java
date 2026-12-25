@@ -12,11 +12,6 @@ import uz.nchat.server.auth.TokenService;
 
 import java.util.Map;
 
-/**
- * Only logged-in users may open the WebSocket. The token comes in the {@code Authorization: Bearer ...} header
- * (desktop client) or the {@code ?token=} query parameter (clients that cannot set headers).
- * The verified username is stored in the session, so a client can never send messages under someone else's name.
- */
 @Component
 public class JwtHandshakeInterceptor implements HandshakeInterceptor {
 
@@ -49,7 +44,6 @@ public class JwtHandshakeInterceptor implements HandshakeInterceptor {
     @Override
     public void afterHandshake(ServerHttpRequest request, ServerHttpResponse response,
                                WebSocketHandler wsHandler, Exception exception) {
-        // nothing to do
     }
 
     private static String extractToken(ServerHttpRequest request) {

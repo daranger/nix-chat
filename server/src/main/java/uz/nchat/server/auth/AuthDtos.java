@@ -1,8 +1,5 @@
 package uz.nchat.server.auth;
 
-/**
- * JSON bodies of the /api/auth endpoints.
- */
 public final class AuthDtos {
 
     private AuthDtos() {
@@ -14,7 +11,6 @@ public final class AuthDtos {
     public record LoginRequest(String username, String password) {
     }
 
-    /** Returned after a successful registration or login. */
     public record AuthResponse(String token, String username, String displayName) {
     }
 

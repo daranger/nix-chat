@@ -12,9 +12,6 @@ import uz.nchat.server.config.JwtProperties;
 
 import java.time.Instant;
 
-/**
- * Issues and checks JWT access tokens. The username is the token's subject.
- */
 @Service
 public class TokenService {
 
@@ -59,11 +56,6 @@ public class TokenService {
     // parse the JSON and recompute the signature, and each of these reads the token once.
     // The tokens we issue have a bounded length, so for them this is effectively O(1).
     // Space complexity: O(T). We create a decoded copy of the token parts and a Jwt object.
-    /**
-     * Checks the signature and expiry and returns the username.
-     *
-     * @throws org.springframework.security.oauth2.jwt.JwtException if the token is invalid or expired
-     */
     public String verify(String token) {
         // decode() checks the signature and the expiry. It does not query the database,
         // so the cost does not depend on n (the number of users).

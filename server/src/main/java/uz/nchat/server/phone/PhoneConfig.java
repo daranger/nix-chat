@@ -12,7 +12,6 @@ public class PhoneConfig {
 
     private static final Logger log = LoggerFactory.getLogger(PhoneConfig.class);
 
-    /** Polymorphism: the rest of the code only knows {@link VerificationSender}. */
     @Bean
     public VerificationSender verificationSender(PhoneProperties properties) {
         VerificationSender sender = properties.telegramEnabled()

@@ -52,7 +52,6 @@ public class ConversationService {
     // also O(log n). Two O(log n) steps one after another are still O(log n).
     // Space complexity: O(1). We only create one cleaned username string (at most 32
     // characters) and reuse the method above, which is O(1) too.
-    /** Same as {@link #getOrCreatePrivate}, but the other person is given by username. */
     public ConversationDTO getOrCreatePrivate(Long userId, String otherUsername) {
         Long otherId = userRepo.findByUsername(otherUsername == null ? "" : otherUsername.strip().toLowerCase())
             .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "User @" + otherUsername + " not found"))

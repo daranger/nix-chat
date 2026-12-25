@@ -23,7 +23,6 @@ public class Contact {
         this.contactUserId = contactUserId;
         this.alias = alias;
     }
-
     protected Contact() {
 
     }

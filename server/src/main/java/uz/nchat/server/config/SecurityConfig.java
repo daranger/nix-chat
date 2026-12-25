@@ -20,10 +20,6 @@ import javax.crypto.SecretKey;
 import javax.crypto.spec.SecretKeySpec;
 import java.nio.charset.StandardCharsets;
 
-/**
- * Stateless security: the client logs in once, gets a signed JWT and sends it with every request
- * ({@code Authorization: Bearer <token>}) and when opening the WebSocket.
- */
 @Configuration
 @EnableConfigurationProperties(JwtProperties.class)
 public class SecurityConfig {

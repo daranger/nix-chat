@@ -10,9 +10,6 @@ import uz.nchat.server.auth.AuthExceptions.UsernameTakenException;
 
 import java.util.Locale;
 
-/**
- * Registration and login. Passwords are hashed with BCrypt; plain passwords are never stored or logged.
- */
 @Service
 public class AuthService {
 
@@ -99,7 +96,6 @@ public class AuthService {
     // each go through the string once. Since L is at most 32, this is effectively constant.
     // Space complexity: O(L). Strings are immutable, so we create new strings of length L.
     // Since L is capped at 32, this is effectively O(1).
-    /** Usernames are case-insensitive: "Roman" and "roman" are the same account. */
     private static String normalize(String username) {
         return username == null ? "" : username.strip().toLowerCase(Locale.ROOT);
     }

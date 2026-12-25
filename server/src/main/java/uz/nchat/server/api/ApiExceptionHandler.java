@@ -11,9 +11,6 @@ import uz.nchat.server.phone.PhoneExceptions.DeliveryFailedException;
 import uz.nchat.server.phone.PhoneExceptions.PhoneTakenException;
 import uz.nchat.server.phone.PhoneExceptions.TooManyRequestsException;
 
-/**
- * Turns exceptions into JSON errors: {@code {"error": "..."}} with a matching HTTP status.
- */
 @RestControllerAdvice
 public class ApiExceptionHandler {
 

@@ -9,9 +9,6 @@ import jakarta.persistence.Table;
 
 import java.time.Instant;
 
-/**
- * A registered account, stored in the {@code users} table. Only the BCrypt hash of the password is kept.
- */
 @Entity
 @Table(name = "users")
 public class UserAccount {
@@ -32,7 +29,6 @@ public class UserAccount {
     @Column(name = "created_at", nullable = false)
     private Instant createdAt;
 
-    /** HMAC of the phone key, or null. The phone number itself is never stored. */
     @Column(name = "phone_hash", length = 64, unique = true)
     private String phoneHash;
 

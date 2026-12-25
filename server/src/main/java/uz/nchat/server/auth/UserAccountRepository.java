@@ -6,10 +6,6 @@ import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 
-/**
- * Database access for accounts (table {@code users}). Spring Data writes the SQL for each
- * method from its name, for example findByUsername becomes "SELECT ... WHERE username = ?".
- */
 public interface UserAccountRepository extends JpaRepository<UserAccount, Long> {
 
     // Time complexity: O(log n). The username column is UNIQUE, so the database keeps a

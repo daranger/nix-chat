@@ -13,14 +13,6 @@ import uz.nchat.server.auth.AuthDtos.LoginRequest;
 import uz.nchat.server.auth.AuthDtos.MeResponse;
 import uz.nchat.server.auth.AuthDtos.RegisterRequest;
 
-/**
- * REST API for accounts.
- * <ul>
- *   <li>{@code POST /api/auth/register} — create an account, returns a token</li>
- *   <li>{@code POST /api/auth/login} — returns a token</li>
- *   <li>{@code GET /api/me} — who am I (requires the token)</li>
- * </ul>
- */
 @RestController
 public class AuthController {
 

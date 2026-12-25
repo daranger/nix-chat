@@ -9,10 +9,6 @@ import uz.nchat.server.auth.AuthService;
 
 import java.util.List;
 
-/**
- * REST API for chats. The caller is always taken from the login token (JWT),
- * never from the request, so nobody can read or send messages as another user.
- */
 @RestController
 @RequestMapping("/api/chat")
 public class ChatController {
@@ -31,7 +27,6 @@ public class ChatController {
         this.authService = authService;
     }
 
-    /** Opens the private chat with another user, creating it on the first call. */
     @PostMapping("/conversations/private")
     public ConversationDTO privateChat(@AuthenticationPrincipal Jwt jwt,
                                        @RequestParam(required = false) Long otherUserId,
@@ -52,7 +47,6 @@ public class ChatController {
         return conversationService.createGroup(req.title(), me(jwt), members);
     }
 
-    /** Chats the signed-in user is a member of. */
     @GetMapping("/conversations")
     public List<ConversationDTO> conversations(@AuthenticationPrincipal Jwt jwt) {
         return conversationService.getUserConversations(me(jwt));
@@ -70,7 +64,6 @@ public class ChatController {
         return messageService.getMessages(id, me(jwt));
     }
 
-    /** Id of the signed-in account (table users). */
     private Long me(Jwt jwt) {
         return authService.findAccount(jwt.getSubject()).getId();
     }

@@ -23,14 +23,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
-/**
- * Links a phone number to an account and finds friends by phone — without storing any phone number.
- * <ol>
- *   <li>The number arrives once, is used to send the code and is then forgotten.</li>
- *   <li>The database keeps only HMAC(pepper, PBKDF2(number)).</li>
- *   <li>Friend lookup receives only PBKDF2 keys computed on the client.</li>
- * </ol>
- */
 @Service
 public class PhoneService {
 
@@ -40,7 +32,6 @@ public class PhoneService {
     public static final int MAX_LOOKUP_KEYS = 100;
     public static final int MAX_LOOKUPS_PER_HOUR = 30;
 
-    /** A code that was sent and is waiting to be typed in. Holds a hash, never the number. */
     private record Pending(String phoneHash, String requestId, Instant expiresAt, int attempts) {
         // Time complexity: O(1). Space complexity: O(1). We copy four fields into one new record.
         Pending withAttempt() {
@@ -71,7 +62,6 @@ public class PhoneService {
 
     // Time complexity: O(log n). We do one hash, one indexed lookup and a few O(1) map operations.
     // Space complexity: O(1). We create a few short strings and one Pending record.
-    /** Step 1: send a code to the number. */
     @Transactional(readOnly = true)
     public LinkStarted startLink(String username, String phone) {
         // normalize, phoneKey and hash each read the phone number once. Its length is limited,
@@ -97,7 +87,6 @@ public class PhoneService {
 
     // Time complexity: O(log n). We do O(1) map and code checks, then two indexed lookups and one save.
     // Space complexity: O(1). We only hold one Pending record and one account object.
-    /** Step 2: check the code and store the hash. */
     @Transactional
     public void confirmLink(String username, String code) {
         // Map lookups, removes and the time comparisons are all O(1).
@@ -140,10 +129,6 @@ public class PhoneService {
     // Time complexity: O(K log n), where K is the number of phone keys we receive (at most 100).
     // We hash K keys, then the database does K index lookups through one IN query.
     // Space complexity: O(K). We hold a map of K entries and a list of at most K matches.
-    /**
-     * Which of these phone keys belong to Nchat users. The client computes the keys with
-     * {@link PhoneHasher#phoneKey(String)}, so the numbers of its contacts never reach the server.
-     */
     @Transactional(readOnly = true)
     public List<Match> lookup(String username, List<String> phoneKeys) {
         // These checks are O(1). size() just returns a stored number.
@@ -179,7 +164,6 @@ public class PhoneService {
 
     // Time complexity: O(1). HMAC-SHA256 reads the key and the pepper once, and both have a limited length.
     // Space complexity: O(1). The digest is always 32 bytes, which is 64 hex characters.
-    /** HMAC-SHA256 with the secret pepper: without the pepper the stored values cannot be brute-forced. */
     String hash(String phoneKey) {
         try {
             Mac mac = Mac.getInstance("HmacSHA256");
@@ -200,7 +184,6 @@ public class PhoneService {
     // Time complexity: O(w), where w is the number of timestamps stored for this user.
     // We reject the request when w reaches perHour (5 or 30), so w is a small constant and this is O(1).
     // Space complexity: O(1) per call. Over time, each user's deque holds at most perHour timestamps.
-    /** Sliding one-hour window per user, plus an optional minimum gap between requests. */
     private static void checkRate(Map<String, Deque<Instant>> log, String username, int perHour,
                                   Duration minGap, String message) {
         Instant now = Instant.now();
