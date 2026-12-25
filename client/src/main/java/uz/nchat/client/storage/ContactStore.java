@@ -14,10 +14,6 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-/**
- * File 2 of 3: contacts, stored in {@code contacts.csv}.
- * Entity: {@link Contact}. One line per contact: {@code username,lastSeen,displayName}.
- */
 public class ContactStore {
 
     public static final String FILE_NAME = "contacts.csv";
@@ -56,7 +52,6 @@ public class ContactStore {
         }
     }
 
-    /** Adds the user or updates their "last seen" time. Returns true if the contact is new. */
     public synchronized boolean touch(User user, Instant seenAt) {
         boolean isNew = !contacts.containsKey(user.getUsername());
         contacts.put(user.getUsername(), new Contact(user, seenAt));
@@ -64,7 +59,6 @@ public class ContactStore {
         return isNew;
     }
 
-    /** Contacts sorted by last activity, most recent first. */
     public synchronized List<Contact> getAll() {
         List<Contact> sorted = new ArrayList<>(contacts.values());
         sorted.sort(Comparator.comparing(Contact::lastSeen).reversed());

@@ -16,10 +16,6 @@ import java.security.GeneralSecurityException;
 import java.util.Properties;
 import java.util.concurrent.ThreadLocalRandom;
 
-/**
- * File 1 of 3: user settings, stored in {@code settings.properties}.
- * Entity: the current {@link User} plus connection, login and encryption preferences.
- */
 public class AppSettings {
 
     public static final String FILE_NAME = "settings.properties";
@@ -39,7 +35,6 @@ public class AppSettings {
         this.file = file;
     }
 
-    /** Loads settings from the profile folder; missing values are filled with defaults and saved. */
     public static AppSettings load(Path profileDir) {
         AppSettings settings = new AppSettings(profileDir.resolve(FILE_NAME));
 
@@ -106,7 +101,6 @@ public class AppSettings {
         return new User(properties.getProperty(KEY_USERNAME), properties.getProperty(KEY_DISPLAY_NAME));
     }
 
-    /** Remembers who is signed in on this profile (after a successful login). */
     public void setCurrentUser(String username, String displayName) {
         properties.setProperty(KEY_USERNAME, username);
         if (displayName == null || displayName.isBlank()) {
@@ -116,7 +110,6 @@ public class AppSettings {
         }
     }
 
-    /** The saved login token, or null if the user is signed out. */
     public String getAuthToken() {
         String token = properties.getProperty(KEY_AUTH_TOKEN);
         return (token == null || token.isBlank()) ? null : token;
@@ -155,10 +148,6 @@ public class AppSettings {
         return Boolean.parseBoolean(properties.getProperty(KEY_CACHE_ENCRYPTED, "true"));
     }
 
-    /**
-     * Chooses the encryptor for the local message cache.
-     * Polymorphism: the caller works with the {@link Encryptor} interface and does not know which one it got.
-     */
     public Encryptor createCacheEncryptor() {
         String key = properties.getProperty(KEY_CACHE_KEY);
         if (isCacheEncrypted() && key != null) {

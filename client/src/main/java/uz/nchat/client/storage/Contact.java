@@ -5,12 +5,8 @@ import uz.nchat.common.model.User;
 import java.time.Duration;
 import java.time.Instant;
 
-/**
- * Someone the current user has talked to, with the time they were last seen.
- */
 public record Contact(User user, Instant lastSeen) {
 
-    /** "just now", "5 min ago", "3 h ago", "2 days ago". */
     public String lastSeenText(Instant now) {
         long minutes = Duration.between(lastSeen, now).toMinutes();
         if (minutes < 1) {

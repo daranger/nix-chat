@@ -35,15 +35,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 
-/**
- * Entry point of the desktop client: sign in (or reuse a saved token), then open the chat.
- * <p>
- * Command-line options: {@code --profile=alice} (separate settings, login and history, handy for running two
- * clients on one computer), {@code --host=...}, {@code --port=...}.
- */
 public class NchatApp extends Application {
 
-    /** The shared room — the only chat until private and group chats reach the server. */
     private static final String GENERAL_CHAT = "general";
     private static final int HISTORY_SIZE = 100;
 
@@ -82,7 +75,6 @@ public class NchatApp extends Application {
         }
     }
 
-    /** The app used to keep its files in ~/.nixchat; move them once so settings and history survive the rename. */
     private static void moveOldDataFolder() {
         Path home = Path.of(System.getProperty("user.home"));
         Path oldDir = home.resolve(".nixchat");
@@ -117,7 +109,6 @@ public class NchatApp extends Application {
         root.getChildren().setAll(login);
     }
 
-    /** A saved token: check it with the server before opening the chat. */
     private void resumeSession(String token) {
         authenticate(token, () -> api.me(token));
     }
@@ -127,7 +118,6 @@ public class NchatApp extends Application {
         Session call() throws IOException, InterruptedException, AuthException;
     }
 
-    /** Runs a login call in the background and switches screens with the result. */
     private void authenticate(String savedToken, AuthCall call) {
         LoginView login = root.getChildren().isEmpty() ? null
                 : (root.getChildren().get(0) instanceof LoginView l ? l : null);
@@ -187,7 +177,6 @@ public class NchatApp extends Application {
         me = settings.getCurrentUser();
         ((Stage) root.getScene().getWindow()).setTitle("Nchat — " + me);
 
-        // Polymorphism: the app only knows the MessageStorage interface, not the file-based implementation
         history = new FileMessageStorage(profileDir, settings.createCacheEncryptor());
         contacts = new ContactStore(profileDir);
 
@@ -221,7 +210,6 @@ public class NchatApp extends Application {
 
     private void connect(String token) {
         URI uri;
-        // try-catch #3: URISyntaxException — the host from the settings may not form a valid address
         try {
             uri = new URI(Protocol.wsUrl(settings.getServerHost(), settings.getServerPort()));
         } catch (URISyntaxException e) {
@@ -260,7 +248,6 @@ public class NchatApp extends Application {
                     "Message is longer than " + Protocol.MAX_MESSAGE_LENGTH + " characters"));
             return;
         }
-        // The server adds our verified username and echoes the message back; onIncoming() stores it
         connection.send(text);
     }
 
@@ -271,7 +258,6 @@ public class NchatApp extends Application {
         T run() throws IOException, InterruptedException, AuthException;
     }
 
-    /** Runs an API call in the background; success and error handlers run on the UI thread. */
     private <T> void background(ApiTask<T> task, java.util.function.Consumer<T> onSuccess,
                                 java.util.function.Consumer<String> onError) {
         CompletableFuture.runAsync(() -> {

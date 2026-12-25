@@ -24,12 +24,6 @@ import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * File 3 of 3: local message cache, stored in {@code messages-cache.tsv}.
- * Entity: {@link Message}. Message contents are encrypted with the {@link Encryptor} from the settings.
- * <p>
- * Line format (tab-separated): {@code type, id, chatId, sender, sentAt, payload[, fileSize | trackDuration]}
- */
 public class FileMessageStorage implements MessageStorage {
 
     public static final String FILE_NAME = "messages-cache.tsv";
@@ -47,10 +41,6 @@ public class FileMessageStorage implements MessageStorage {
         load();
     }
 
-    /**
-     * Reads the whole cache file.
-     * try-catch with multiple catches and finally.
-     */
     private void load() {
         int lineNumber = 0;
         try (BufferedReader reader = Files.newBufferedReader(file, StandardCharsets.UTF_8)) {

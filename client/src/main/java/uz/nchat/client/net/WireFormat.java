@@ -5,11 +5,6 @@ import uz.nchat.common.model.message.Message;
 import uz.nchat.common.model.message.SystemMessage;
 import uz.nchat.common.model.message.TextMessage;
 
-/**
- * Reads frames from the server. The client sends plain text; the server adds the verified sender:
- * {@code "username: text"}. Frames without that prefix ("alice joined the chat") are system notices.
- * Will be replaced by JSON once the protocol is finalised.
- */
 public final class WireFormat {
 
     private static final String SEPARATOR = ": ";
@@ -17,7 +12,6 @@ public final class WireFormat {
     private WireFormat() {
     }
 
-    /** Turns a raw frame from the server into a message; anything unrecognised becomes a system notice. */
     public static Message decode(String raw, String chatId) {
         int separator = raw.indexOf(SEPARATOR);
         if (separator > 0) {

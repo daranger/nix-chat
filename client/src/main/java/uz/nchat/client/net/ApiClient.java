@@ -14,21 +14,15 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-/**
- * Calls the server's REST API: registration, login and "who am I".
- * Methods block, so the UI calls them from a background thread.
- */
+
 public class ApiClient {
 
-    /** What the server returns after login or registration. */
     public record Session(String token, String username, String displayName) {
     }
 
-    /** A code was sent to this (masked) number. */
     public record LinkStarted(String maskedPhone, long expiresInSeconds) {
     }
 
-    /** A Nchat user found by phone. */
     public record Match(String username, String displayName) {
     }
 
@@ -67,7 +61,6 @@ public class ApiClient {
         return toSession(send(post("/api/auth/login", body)));
     }
 
-    /** Checks a saved token. Returns the session with fresh profile data, or throws if the token is no longer valid. */
     public Session me(String token) throws IOException, InterruptedException, AuthException {
         HttpRequest request = HttpRequest.newBuilder(URI.create(baseUrl + "/api/me"))
                 .timeout(TIMEOUT)
@@ -78,7 +71,6 @@ public class ApiClient {
         return new Session(token, response.path("username").asText(), response.path("displayName").asText());
     }
 
-    /** Whether the signed-in user has linked a phone number. */
     public boolean isPhoneLinked(String token) throws IOException, InterruptedException, AuthException {
         HttpRequest request = HttpRequest.newBuilder(URI.create(baseUrl + "/api/me"))
                 .timeout(TIMEOUT)
@@ -88,7 +80,6 @@ public class ApiClient {
         return send(request).path("phoneLinked").asBoolean(false);
     }
 
-    /** Asks the server to send a code to the number. The number is sent once and is not stored. */
     public LinkStarted startPhoneLink(String token, String phone)
             throws IOException, InterruptedException, AuthException {
         JsonNode response = send(post("/api/phone/start", Map.of("phone", phone), token));
@@ -107,7 +98,7 @@ public class ApiClient {
                 .build());
     }
 
-    /** Sends phone keys (never numbers) and returns which of them belong to Nchat users. */
+
     public List<Match> lookup(String token, List<String> phoneKeys)
             throws IOException, InterruptedException, AuthException {
         JsonNode response = send(post("/api/contacts/lookup", Map.of("phoneKeys", phoneKeys), token));
