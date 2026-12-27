@@ -8,7 +8,6 @@ import java.util.concurrent.CompletionStage;
 import java.util.function.Consumer;
 
 public class ChatConnection {
-
     private final URI uri;
     private final String token;
     private final Consumer<String> onMessage;
@@ -65,8 +64,6 @@ public class ChatConnection {
     }
 
     private final class Listener implements WebSocket.Listener {
-
-        // A message may arrive in several frames; collect them until "last" is true
         private final StringBuilder buffer = new StringBuilder();
 
         @Override

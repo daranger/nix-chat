@@ -1,4 +1,3 @@
-# Tests run against an in-memory H2 database, so no PostgreSQL is needed for "gradlew build"
 spring:
   datasource:
     url: jdbc:h2:mem:nchat;MODE=PostgreSQL;DB_CLOSE_DELAY=-1

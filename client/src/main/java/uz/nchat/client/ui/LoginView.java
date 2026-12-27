@@ -9,12 +9,7 @@ import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.VBox;
 
-/**
- * Sign-in and registration screen. One view, two modes: the link at the bottom switches between them.
- */
 public class LoginView extends VBox {
-
-    /** Called when the user presses the main button. */
     public interface Listener {
         void onSignIn(String username, String password);
 

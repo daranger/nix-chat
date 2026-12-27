@@ -10,11 +10,7 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
 
-/**
- * Link a phone number (only its hash is stored on the server) and find friends by their number.
- */
 public class PhoneView extends VBox {
-
     public interface Listener {
         void onSendCode(String phone);
 

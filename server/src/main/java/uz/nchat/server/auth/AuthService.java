@@ -12,9 +12,8 @@ import java.util.Locale;
 
 @Service
 public class AuthService {
-
     public static final int MIN_PASSWORD_LENGTH = 8;
-    public static final int MAX_PASSWORD_LENGTH = 72; // BCrypt only uses the first 72 bytes
+    public static final int MAX_PASSWORD_LENGTH = 72;
     public static final int MAX_DISPLAY_NAME_LENGTH = 64;
 
     private final UserAccountRepository users;
@@ -33,11 +32,8 @@ public class AuthService {
     // characters) and one account object, so memory does not grow with the number of users.
     @Transactional
     public AuthResponse register(String username, String displayName, String password) {
-        // normalize reads the username once, so it takes time proportional to its length.
         String cleanUsername = normalize(username);
 
-        // The validity check looks at each character once. The username is at most 32 characters,
-        // so this is effectively constant time.
         if (!User.isValidUsername(cleanUsername)) {
             throw new IllegalArgumentException("Username must be 3-32 characters: letters, digits, _ and -");
         }
@@ -48,7 +44,6 @@ public class AuthService {
                 "Password must be " + MIN_PASSWORD_LENGTH + "-" + MAX_PASSWORD_LENGTH + " characters");
         }
 
-        // strip() reads the display name once. It is capped at 64 characters, so this is effectively constant.
         String cleanDisplayName = (displayName == null || displayName.isBlank()) ? cleanUsername : displayName.strip();
         if (cleanDisplayName.length() > MAX_DISPLAY_NAME_LENGTH) {
             throw new IllegalArgumentException("Display name must be at most " + MAX_DISPLAY_NAME_LENGTH + " characters");

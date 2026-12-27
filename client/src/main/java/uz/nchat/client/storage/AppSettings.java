@@ -17,7 +17,6 @@ import java.util.Properties;
 import java.util.concurrent.ThreadLocalRandom;
 
 public class AppSettings {
-
     public static final String FILE_NAME = "settings.properties";
 
     private static final String KEY_USERNAME = "user.username";
@@ -38,7 +37,6 @@ public class AppSettings {
     public static AppSettings load(Path profileDir) {
         AppSettings settings = new AppSettings(profileDir.resolve(FILE_NAME));
 
-        // try-catch #1: IOException — the settings file may be missing or unreadable
         if (Files.exists(settings.file)) {
             try (Reader reader = Files.newBufferedReader(settings.file, StandardCharsets.UTF_8)) {
                 settings.properties.load(reader);
@@ -129,7 +127,6 @@ public class AppSettings {
 
     public int getServerPort() {
         String value = properties.getProperty(KEY_PORT);
-        // try-catch #2: NumberFormatException — the port in the file may have been edited by hand
         try {
             int port = Integer.parseInt(value.strip());
             return (port > 0 && port <= 65_535) ? port : Protocol.DEFAULT_PORT;

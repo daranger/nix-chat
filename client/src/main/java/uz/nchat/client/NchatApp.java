@@ -36,7 +36,6 @@ import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 
 public class NchatApp extends Application {
-
     private static final String GENERAL_CHAT = "general";
     private static final int HISTORY_SIZE = 100;
 
@@ -87,8 +86,6 @@ public class NchatApp extends Application {
             }
         }
     }
-
-    // ---------------------------------------------------------------- login
 
     private void showLogin(String message) {
         closeConnection();
@@ -170,8 +167,6 @@ public class NchatApp extends Application {
         showLogin(null);
     }
 
-    // ---------------------------------------------------------------- chat
-
     private void openChat(String token) {
         this.token = token;
         me = settings.getCurrentUser();
@@ -251,8 +246,6 @@ public class NchatApp extends Application {
         connection.send(text);
     }
 
-    // ---------------------------------------------------------------- phone
-
     @FunctionalInterface
     private interface ApiTask<T> {
         T run() throws IOException, InterruptedException, AuthException;
@@ -306,7 +299,6 @@ public class NchatApp extends Application {
             public void onFindFriend(String phone) {
                 holder[0].setBusy(true);
                 holder[0].showFindResult("Searching…");
-                // PBKDF2 runs here on the client, so the friend's number never leaves this computer
                 background(() -> api.lookup(token, List.of(PhoneHasher.phoneKey(phone))),
                         matches -> {
                             holder[0].setBusy(false);

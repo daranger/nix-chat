@@ -11,7 +11,6 @@ import java.util.Arrays;
 import java.util.Base64;
 
 public class AesGcmEncryptor implements Encryptor {
-
     private static final String TRANSFORMATION = "AES/GCM/NoPadding";
     private static final int KEY_BITS = 256;
     private static final int IV_BYTES = 12;
@@ -64,7 +63,7 @@ public class AesGcmEncryptor implements Encryptor {
 
         Cipher cipher = Cipher.getInstance(TRANSFORMATION);
         cipher.init(Cipher.DECRYPT_MODE, key, new GCMParameterSpec(TAG_BITS, iv));
-        return cipher.doFinal(ciphertext); // throws AEADBadTagException if the data was modified
+        return cipher.doFinal(ciphertext);
     }
 
     @Override

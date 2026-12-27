@@ -25,7 +25,6 @@ import java.util.concurrent.ConcurrentHashMap;
 
 @Service
 public class PhoneService {
-
     public static final int MAX_CODE_ATTEMPTS = 5;
     public static final int MAX_CODES_PER_HOUR = 5;
     public static final Duration MIN_CODE_INTERVAL = Duration.ofSeconds(60);
@@ -50,7 +49,6 @@ public class PhoneService {
     private final PhoneProperties properties;
     // ConcurrentHashMap: get, put and remove are O(1) on average.
     private final Map<String, Pending> pending = new ConcurrentHashMap<>();
-    // Each deque holds at most MAX_CODES_PER_HOUR (5) or MAX_LOOKUPS_PER_HOUR (30) timestamps per user.
     private final Map<String, Deque<Instant>> codeLog = new ConcurrentHashMap<>();
     private final Map<String, Deque<Instant>> lookupLog = new ConcurrentHashMap<>();
 

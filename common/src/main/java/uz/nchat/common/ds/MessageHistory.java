@@ -4,17 +4,11 @@ import uz.nchat.common.model.message.Message;
 
 import java.util.Arrays;
 
-/**
- * Message history of a chat, written as our own dynamic array (no ArrayList).
- * Why a dynamic array: a chat keeps getting new messages, so the size is unknown.
- * When the array is full we create a new one twice as big and copy everything (resize).
- */
 public class MessageHistory {
-
     private static final int INITIAL_CAPACITY = 4;
 
-    private Message[] data = new Message[INITIAL_CAPACITY]; // not final: we replace it when it grows
-    private int size = 0;                                    // how many cells are used
+    private Message[] data = new Message[INITIAL_CAPACITY];
+    private int size = 0;
 
     // Time complexity: O(1) amortized. Usually we just write to data[size].
     // Only when the array is full, resize() copies n elements: O(n). Because the size doubles,
@@ -50,7 +44,7 @@ public class MessageHistory {
             throw new IllegalStateException("History is empty");
         }
         Message last = data[--size];
-        data[size] = null; // free the cell
+        data[size] = null;
         return last;
     }
 
@@ -78,15 +72,15 @@ public class MessageHistory {
     public static void main(String[] args) {
         uz.nchat.common.model.User roman = new uz.nchat.common.model.User("roman", "Roman");
         MessageHistory history = new MessageHistory();
-        System.out.println("Capacity at start: " + history.capacity()); // 4
+        System.out.println("Capacity at start: " + history.capacity());
 
         for (int i = 1; i <= 5; i++) {
             history.add(new uz.nchat.common.model.message.TextMessage("general", roman, "Message " + i));
         }
-        System.out.println("Size: " + history.size());               // 5
-        System.out.println("Capacity after grow: " + history.capacity()); // 8
-        System.out.println("Third: " + history.get(2).preview());    // Message 3
-        System.out.println("Removed: " + history.removeLast().preview()); // Message 5
-        System.out.println("Last 2: " + history.last(2).length);     // 2
+        System.out.println("Size: " + history.size());
+        System.out.println("Capacity after grow: " + history.capacity());
+        System.out.println("Third: " + history.get(2).preview());
+        System.out.println("Removed: " + history.removeLast().preview());
+        System.out.println("Last 2: " + history.last(2).length);
     }
 }

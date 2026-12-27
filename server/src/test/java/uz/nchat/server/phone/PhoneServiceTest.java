@@ -19,7 +19,6 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 @SpringBootTest
 class PhoneServiceTest {
-
     @Autowired
     private PhoneService phoneService;
 
@@ -49,7 +48,6 @@ class PhoneServiceTest {
         assertFalse(stored.contains("901112233"));
         assertFalse(stored.equals(PhoneHasher.phoneKey("+998901112233")), "stored value must be keyed with the pepper");
 
-        // Bob has Alice's number in his contacts: his client sends only the PBKDF2 key
         List<Match> matches = phoneService.lookup("phone_bob",
                 List.of(PhoneHasher.phoneKey("90 111 22 33"), PhoneHasher.phoneKey("+998900000000")));
         assertEquals(1, matches.size());

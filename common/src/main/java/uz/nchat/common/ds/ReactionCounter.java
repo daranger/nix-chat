@@ -3,7 +3,7 @@ package uz.nchat.common.ds;
 public class ReactionCounter {
     public static final String[] EMOJI = {"👍", "❤️", "😂", "😮", "😢"};
 
-    private final int[] counts = new int[EMOJI.length];  // all zeros at start
+    private final int[] counts = new int[EMOJI.length];
 
     public String mostPopular(){
         int best = 0;
@@ -19,7 +19,7 @@ public class ReactionCounter {
                 return i;
             }
         }
-        return -1; // not found
+        return -1;
     }
 
     // Time complexity: O(r) for the search, then O(1) to increase the counter.
@@ -37,7 +37,7 @@ public class ReactionCounter {
         if (i == -1) {
             throw new IllegalArgumentException("Unknown reaction: " + emoji);
         }
-        if (counts[i] > 0) { // never go below zero
+        if (counts[i] > 0) {
             counts[i]--;
         }
     }
@@ -57,12 +57,10 @@ public class ReactionCounter {
         return sum;
     }
 
-
     // Time complexity: O(r). Space complexity: O(1).
     public void reset() {
         for (int i = 0; i < counts.length; i++) {
             counts[i] = 0;
         }
     }
-
 }

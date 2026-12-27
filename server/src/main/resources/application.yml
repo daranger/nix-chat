@@ -8,27 +8,22 @@ spring:
     virtual:
       enabled: true
   datasource:
-    # Matches docker-compose.yml; override with environment variables in production
     url: ${DB_URL:jdbc:postgresql://localhost:5432/nixchat}
     username: ${DB_USER:nixchat}
     password: ${DB_PASSWORD:nixchat}
   jpa:
     open-in-view: false
     hibernate:
-      ddl-auto: none # the schema is created by Flyway migrations
+      ddl-auto: none
   flyway:
     enabled: true
 
 nchat:
   jwt:
-    # Development only! Set JWT_SECRET (at least 32 characters) on any real server.
     secret: ${JWT_SECRET:dev-only-secret-change-me-0123456789abcdef}
     ttl: 7d
   phone:
-    # Secret for hashing phone keys. Development only! Set PHONE_PEPPER on any real server and never change it
-    # afterwards, or linked numbers stop matching.
     pepper: ${PHONE_PEPPER:dev-only-phone-pepper-change-me-0123456789}
-    # Telegram Gateway token from gateway.telegram.org. Empty = codes are printed to the server console.
     telegram-token: ${TELEGRAM_GATEWAY_TOKEN:}
     code-ttl: 5m
 

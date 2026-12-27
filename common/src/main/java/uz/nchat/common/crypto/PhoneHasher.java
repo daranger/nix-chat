@@ -7,7 +7,6 @@ import java.security.GeneralSecurityException;
 import java.util.HexFormat;
 
 public final class PhoneHasher {
-
     private static final byte[] SALT = "nixchat-phone-v1".getBytes(StandardCharsets.UTF_8);
     private static final int ITERATIONS = 200_000;
     private static final int KEY_BITS = 256;
@@ -34,7 +33,7 @@ public final class PhoneHasher {
         String number = digits.toString();
         if (!plus) {
             if (number.length() == 9) {
-                number = DEFAULT_COUNTRY_CODE + number; // local Uzbek format: 90 123 45 67
+                number = DEFAULT_COUNTRY_CODE + number;
             } else if (number.startsWith("00")) {
                 number = number.substring(2);
             }

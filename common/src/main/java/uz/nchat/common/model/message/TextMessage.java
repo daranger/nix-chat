@@ -6,7 +6,6 @@ import uz.nchat.common.model.User;
 import java.time.Instant;
 
 public class TextMessage extends Message {
-
     private static final int PREVIEW_LENGTH = 40;
 
     private final String text;
@@ -37,7 +36,6 @@ public class TextMessage extends Message {
 
     @Override
     public String format() {
-        // In the feed a text message is shown in full, not shortened like in the preview
         String author = (getSender() == null) ? "Nchat" : getSender().getUsername();
         return "[" + formattedTime() + "] " + author + ": " + text;
     }

@@ -1,6 +1,5 @@
 package uz.nchat.common.ds;
 
-
 import uz.nchat.common.model.message.Message;
 
 public class PinnedMessages {
@@ -27,11 +26,6 @@ public class PinnedMessages {
         if(contains(m)){
             return;
         }
-        /*
-        This class keeps pinned messages in memory to show how a static array works.
-         In the real app, the server would also save each pin to the database,
-          and this array would work like a fast cache with the 5-message limit.
-         */
         pins[count++] = m;
     }
 
@@ -49,7 +43,7 @@ public class PinnedMessages {
         for (int j = index; j < count - 1; j++) {
             pins[j] = pins[j + 1];
         }
-        pins[--count] = null;   // сначала count стал 3, потом pins[3] = null
+        pins[--count] = null;
         return true;
     }
     public Message[] getAll() {

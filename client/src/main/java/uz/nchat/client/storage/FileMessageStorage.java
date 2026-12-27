@@ -25,7 +25,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class FileMessageStorage implements MessageStorage {
-
     public static final String FILE_NAME = "messages-cache.tsv";
     private static final String SEPARATOR = "\t";
     private static final String NO_SENDER = "-";
@@ -53,7 +52,6 @@ public class FileMessageStorage implements MessageStorage {
                 }
             }
         } catch (NoSuchFileException e) {
-            // First launch: there is no cache yet — that's fine
         } catch (IOException e) {
             System.err.println("Could not read the message cache: " + e.getMessage());
         } catch (RuntimeException e) {
@@ -77,7 +75,6 @@ public class FileMessageStorage implements MessageStorage {
             User sender = NO_SENDER.equals(parts[3]) ? null : new User(parts[3]);
             Instant sentAt = Instant.parse(parts[4]);
 
-            // try-catch #4: GeneralSecurityException — wrong key or a modified file
             String payload = encryptor.decryptText(parts[5]);
 
             return switch (type) {
@@ -104,7 +101,6 @@ public class FileMessageStorage implements MessageStorage {
         String sender = (message.getSender() == null) ? NO_SENDER : message.getSender().getUsername();
         String payload;
         String extra = "";
-        // Each subclass stores a different payload
         if (message instanceof TextMessage text) {
             payload = text.getText();
         } else if (message instanceof FileMessage fileMessage) {

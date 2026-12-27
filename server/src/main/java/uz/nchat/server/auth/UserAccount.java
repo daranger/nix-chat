@@ -12,7 +12,6 @@ import java.time.Instant;
 @Entity
 @Table(name = "users")
 public class UserAccount {
-
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -33,7 +32,6 @@ public class UserAccount {
     private String phoneHash;
 
     protected UserAccount() {
-        // for JPA
     }
 
     public UserAccount(String username, String displayName, String passwordHash) {

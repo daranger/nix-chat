@@ -12,7 +12,6 @@ import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
 public class DevConsoleSender implements VerificationSender {
-
     private static final Logger log = LoggerFactory.getLogger(DevConsoleSender.class);
     private static final SecureRandom RANDOM = new SecureRandom();
 
@@ -35,7 +34,6 @@ public class DevConsoleSender implements VerificationSender {
         if (expected == null || code == null) {
             return false;
         }
-        // constant-time comparison
         boolean ok = MessageDigest.isEqual(expected.getBytes(StandardCharsets.UTF_8), code.strip().getBytes(StandardCharsets.UTF_8));
         if (ok) {
             codes.remove(requestId);

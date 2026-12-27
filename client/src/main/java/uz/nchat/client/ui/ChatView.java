@@ -18,11 +18,7 @@ import uz.nchat.common.model.message.Message;
 import java.util.List;
 import java.util.function.Consumer;
 
-/**
- * Main window layout: contacts on the left, chat feed in the middle, input bar at the bottom.
- */
 public class ChatView extends BorderPane {
-
     private static final double SIDEBAR_WIDTH = 200;
 
     private final ListView<Message> feed = new ListView<>();

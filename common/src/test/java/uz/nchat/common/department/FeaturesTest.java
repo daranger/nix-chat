@@ -22,13 +22,9 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/** One feature per department: Wallet, Music, Games, Store. */
 class FeaturesTest {
-
     private final User alice = new User("alice");
     private final User bob = new User("bob");
-
-    // ---------- Wallet ----------
 
     @Test
     void transferMovesCoinsAndKeepsTotalSupply() throws InsufficientFundsException {
@@ -59,8 +55,6 @@ class FeaturesTest {
         assertThrows(IllegalArgumentException.class, () -> wallets.transfer(alice, bob, 0, ""));
     }
 
-    // ---------- Music ----------
-
     @Test
     void playlistTracksDurationAndPermissions() {
         Playlist playlist = new Playlist("Road trip", alice);
@@ -81,8 +75,6 @@ class FeaturesTest {
         assertEquals("♪ Artist A — Song 1 (3:45)", message.preview());
         assertEquals("TRACK", message.getType());
     }
-
-    // ---------- Games ----------
 
     @Test
     void ticTacToeDetectsWinner() {
@@ -112,8 +104,6 @@ class FeaturesTest {
         assertNull(t.getWinner());
         assertEquals("Draw", game.status());
     }
-
-    // ---------- Store ----------
 
     @Test
     void storeInstallRateAndSearch() {

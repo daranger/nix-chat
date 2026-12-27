@@ -15,7 +15,6 @@ import java.util.List;
 import java.util.Map;
 
 public class ContactStore {
-
     public static final String FILE_NAME = "contacts.csv";
     private static final String HEADER = "username,lastSeen,displayName";
 
@@ -38,7 +37,7 @@ public class ContactStore {
             System.err.println("Could not read " + file + ": " + e.getMessage());
             return;
         }
-        for (int i = 1; i < lines.size(); i++) { // line 0 is the header
+        for (int i = 1; i < lines.size(); i++) {
             String[] parts = lines.get(i).split(",", 3);
             if (parts.length < 3) {
                 continue;

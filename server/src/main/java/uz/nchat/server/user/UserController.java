@@ -1,4 +1,3 @@
-// UserController.java
 package uz.nchat.server.user;
 
 import org.springframework.http.HttpStatus;
@@ -9,7 +8,6 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/users")
 public class UserController {
-
     private final UserService service;
 
     public UserController(UserService service) {

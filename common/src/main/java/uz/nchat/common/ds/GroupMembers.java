@@ -5,16 +5,10 @@ import uz.nchat.common.model.User;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Members of a group chat.
- * Why a dynamic array: people join and leave all the time, so we don't know the size in advance.
- * ArrayList grows by itself when it is full.
- */
 public class GroupMembers {
-
     public static final int MAX_MEMBERS = 200;
 
-    private final List<User> members = new ArrayList<>(); // dynamic array, starts empty
+    private final List<User> members = new ArrayList<>();
 
     // Time complexity: O(n) because of contains(); adding to the end is O(1) amortized.
     // Space complexity: O(1) extra (sometimes ArrayList copies itself into a bigger array, that is O(n)).
@@ -23,7 +17,7 @@ public class GroupMembers {
             throw new IllegalStateException("A group can have at most " + MAX_MEMBERS + " members");
         }
         if (members.contains(user)) {
-            return false; // already in the group
+            return false;
         }
         members.add(user);
         return true;
@@ -65,7 +59,7 @@ public class GroupMembers {
 
     // Time complexity: O(n), makes a copy. Space complexity: O(n).
     public List<User> getAll() {
-        return List.copyOf(members); // read-only copy, nobody can change our list from outside
+        return List.copyOf(members);
     }
 
     public static void main(String[] args) {
@@ -77,11 +71,11 @@ public class GroupMembers {
         group.add(roman);
         group.add(alisher);
         group.add(leonard);
-        group.add(roman);                                          // duplicate, ignored
-        System.out.println("Members: " + group.size());            // 3
-        System.out.println("Search 'ali': " + group.search("ali")); // Alisher
+        group.add(roman);
+        System.out.println("Members: " + group.size());
+        System.out.println("Search 'ali': " + group.search("ali"));
         group.remove(leonard);
-        System.out.println("After remove: " + group.size());       // 2
-        System.out.println("First: " + group.get(0));              // Roman
+        System.out.println("After remove: " + group.size());
+        System.out.println("First: " + group.get(0));
     }
 }

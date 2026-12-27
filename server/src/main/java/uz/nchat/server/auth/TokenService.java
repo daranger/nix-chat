@@ -14,7 +14,6 @@ import java.time.Instant;
 
 @Service
 public class TokenService {
-
     public static final String ISSUER = "nchat";
     public static final String DISPLAY_NAME_CLAIM = "name";
 
@@ -57,8 +56,6 @@ public class TokenService {
     // The tokens we issue have a bounded length, so for them this is effectively O(1).
     // Space complexity: O(T). We create a decoded copy of the token parts and a Jwt object.
     public String verify(String token) {
-        // decode() checks the signature and the expiry. It does not query the database,
-        // so the cost does not depend on n (the number of users).
         Jwt jwt = decoder.decode(token);
         // Reading one claim from the map of claims: O(1).
         return jwt.getSubject();

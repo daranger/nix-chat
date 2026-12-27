@@ -5,12 +5,7 @@ import uz.nchat.common.model.User;
 import uz.nchat.common.model.message.Message;
 import uz.nchat.common.model.message.SystemMessage;
 
-/**
- * Draws one message in the chat feed.
- * The text comes from {@link Message#format()}, which each message type overrides in its own way.
- */
 public class MessageCell extends ListCell<Message> {
-
     private static final String OWN_STYLE = "-fx-font-weight: bold;";
     private static final String SYSTEM_STYLE = "-fx-opacity: 0.6; -fx-font-style: italic;";
 
