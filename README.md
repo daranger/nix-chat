@@ -6,8 +6,6 @@ Nchat is a real-time messenger developed as a university team project (3rd semes
 
 > 🚧 **Status:** in active development. Current milestone: accounts and login (PostgreSQL, BCrypt, JWT) and a shared chat room in real time over WebSocket; the client keeps an encrypted local history and a contact list.
 
-> 📋 How the code covers the course requirements (Steps 1–5): [docs/REQUIREMENTS.md](docs/REQUIREMENTS.md)
-
 ---
 
 ## ✨ Features
@@ -37,7 +35,6 @@ Nchat is a real-time messenger developed as a university team project (3rd semes
 - **Games** — mini-games inside chats, starting with tic-tac-toe
 - **Store** — NStore, a catalog of mini-apps: install, search, rate
 
-See [docs/REQUIREMENTS.md](docs/REQUIREMENTS.md#departments) for all six departments and their positions.
 
 ### Planned
 - Multi-device sync
@@ -70,7 +67,7 @@ nix-chat/
 ├── common/   # Domain model, departments (wallet, music, games, store), encryption
 ├── server/   # Spring Boot backend
 ├── client/   # JavaFX desktop client: ui / net / storage packages
-└── docs/     # Course requirements mapping
+└── docs/     # Project description, presentation, screen sketches
 ```
 
 ---
@@ -164,11 +161,9 @@ It uses the same accounts and the same chat as the desktop app. On Windows, allo
 
 | Name | Area |
 |------|------|
-| Roman Morgunov | — |
-| — | Server: auth, users, chats, REST API |
-| — | Server: real-time delivery, WebSocket, Redis |
-| — | Client: JavaFX UI |
-| — | Encryption, infrastructure, CI, testing |
+| Roman Morgunov | Registration and login (auth, JWT), phone linking, data structures (Steps 3–4) |
+| Alisher Karavanov | Spring Boot server: chats, messages, user profiles (REST API), real-time delivery over WebSocket |
+| Leonard Bronskiy | Desktop client (JavaFX UI), encryption, infrastructure and testing |
 
 ---
 
